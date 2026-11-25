@@ -1,0 +1,6 @@
+{
+  "name": "Abang Bagas & None Larasati — Undangan Pernikahan Betawi",
+  "description": "Undangan pernikahan digital bertema Modern Betawi Royal Heritage untuk Abang Bagas & None Larasati.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

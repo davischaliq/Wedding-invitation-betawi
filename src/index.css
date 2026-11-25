@@ -1,0 +1,24 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-sans: "Montserrat", system-ui, -apple-system, sans-serif;
+  --font-cursive: "Great Vibes", cursive;
+  --color-ivory: #FDFBF7;
+  --color-charcoal: #2A2A2A;
+  --color-maroon: #800000;
+  --color-gold: #D4AF37;
+}
+
+@layer base {
+  html {
+    background-color: #FDFBF7;
+    color: #2A2A2A;
+    font-family: "Montserrat", system-ui, -apple-system, sans-serif;
+  }
+
+  button,
+  a {
+    outline-offset: 2px;
+  }
+}
