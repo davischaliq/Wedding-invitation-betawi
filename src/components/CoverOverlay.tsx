@@ -34,8 +34,16 @@ function calculateTimeLeft(): TimeLeft {
   };
 }
 
+function getGuestNameFromUrl(): string {
+  if (typeof window === 'undefined') return 'Tamu Undangan';
+  const params = new URLSearchParams(window.location.search);
+  const raw = params.get('to')?.trim();
+  return raw && raw.length > 0 ? raw : 'Tamu Undangan';
+}
+
 export const CoverOverlay: React.FC<CoverOverlayProps> = ({ onOpen }) => {
   const [timeLeft, setTimeLeft] = useState<TimeLeft>(() => calculateTimeLeft());
+  const [guestName, setGuestName] = useState<string>(() => getGuestNameFromUrl());
   const shouldReduceMotion = useReducedMotion();
 
   useEffect(() => {
@@ -43,6 +51,14 @@ export const CoverOverlay: React.FC<CoverOverlayProps> = ({ onOpen }) => {
       setTimeLeft(calculateTimeLeft());
     }, 1000);
     return () => window.clearInterval(timer);
+  }, []);
+
+  useEffect(() => {
+    const syncGuestName = () => {
+      setGuestName(getGuestNameFromUrl());
+    };
+    window.addEventListener('popstate', syncGuestName);
+    return () => window.removeEventListener('popstate', syncGuestName);
   }, []);
 
   const pad = (n: number) => String(n).padStart(2, '0');
@@ -81,9 +97,9 @@ export const CoverOverlay: React.FC<CoverOverlayProps> = ({ onOpen }) => {
         </p>
 
         {/* Couple Arch Photo Flanked by Ondel-Ondel Line-Art */}
-        <div className="my-3 flex items-center justify-center gap-2 sm:my-4 sm:gap-6">
+        <div className="my-2.5 flex items-center justify-center gap-2 sm:my-3.5 sm:gap-6">
           <div className="flex flex-col items-center opacity-85">
-            <OndelOndelMale className="h-24 w-14 sm:h-32 sm:w-20" />
+            <OndelOndelMale className="h-20 w-12 sm:h-28 sm:w-18" />
           </div>
 
           <div className="relative p-1.5">
@@ -92,7 +108,7 @@ export const CoverOverlay: React.FC<CoverOverlayProps> = ({ onOpen }) => {
               aria-hidden="true"
               className="pointer-events-none absolute inset-0 rounded-t-[160px] rounded-b-xl border border-[#D4AF37]/45"
             />
-            <div className="relative h-[30vh] max-h-[260px] min-h-[190px] aspect-[3/4] overflow-hidden rounded-t-[150px] rounded-b-lg border-[3px] border-[#D4AF37] bg-[#F5EFE6] shadow-md sm:h-[34vh] sm:max-h-[310px]">
+            <div className="relative h-[24vh] max-h-[215px] min-h-[155px] aspect-[3/4] overflow-hidden rounded-t-[150px] rounded-b-lg border-[3px] border-[#D4AF37] bg-[#F5EFE6] shadow-md sm:h-[30vh] sm:max-h-[275px]">
               <HeritageImage
                 src="/src/assets/images/couple_royal_betawi_1795359203400.jpg"
                 alt="Abang Bagas dan None Larasati dalam busana adat Betawi"
@@ -103,7 +119,7 @@ export const CoverOverlay: React.FC<CoverOverlayProps> = ({ onOpen }) => {
           </div>
 
           <div className="flex flex-col items-center opacity-85">
-            <OndelOndelFemale className="h-24 w-14 sm:h-32 sm:w-20" />
+            <OndelOndelFemale className="h-20 w-12 sm:h-28 sm:w-18" />
           </div>
         </div>
 
@@ -112,14 +128,14 @@ export const CoverOverlay: React.FC<CoverOverlayProps> = ({ onOpen }) => {
           Abang Bagas <span className="font-cursive font-normal text-[#800000]">&amp;</span> None Larasati
         </h1>
 
-        <p className="mt-1.5 text-xs font-medium tracking-[0.2em] uppercase text-[#5C544B] sm:text-sm">
+        <p className="mt-1 text-xs font-medium tracking-[0.2em] uppercase text-[#5C544B] sm:text-sm">
           Minggu, 20 Desember 2026 · Batavia, Jakarta
         </p>
 
         {/* Pill-Shaped Countdown Timer (Soft Maroon BG + Gold Text) */}
         <div
           aria-label="Hitung mundur menuju hari bahagia"
-          className="mt-3.5 inline-flex items-center gap-3 rounded-full border border-[#D4AF37]/50 bg-[#6B1414]/92 px-5 py-2 text-[#F3D77D] shadow-sm sm:mt-4 sm:gap-5 sm:px-7 sm:py-2.5"
+          className="mt-3 inline-flex items-center gap-3 rounded-full border border-[#D4AF37]/50 bg-[#6B1414]/92 px-5 py-1.5 text-[#F3D77D] shadow-sm sm:mt-3.5 sm:gap-5 sm:px-7 sm:py-2"
         >
           <div className="flex items-baseline gap-1">
             <span className="font-serif text-base font-semibold tabular-nums sm:text-lg">
@@ -158,11 +174,21 @@ export const CoverOverlay: React.FC<CoverOverlayProps> = ({ onOpen }) => {
           </div>
         </div>
 
+        {/* Dynamic Guest Greeting */}
+        <div className="mt-3 max-w-md px-4 sm:mt-4">
+          <p className="font-sans text-xs text-gray-600 sm:text-sm">
+            Kepada Yth. Bapak/Ibu/Saudara/i
+          </p>
+          <p className="mt-0.5 font-serif text-xl font-bold text-[#800000] text-balance break-words">
+            {guestName}
+          </p>
+        </div>
+
         {/* Buka Undangan CTA (Strictly triggers React state, NO href or scrollIntoView) */}
         <button
           type="button"
           onClick={onOpen}
-          className="mt-4 inline-flex min-h-[48px] cursor-pointer items-center justify-center gap-2.5 rounded-full border border-[#D4AF37]/70 bg-[#800000] px-7 py-3 text-sm font-medium tracking-[0.14em] uppercase text-[#F5D77F] shadow-md transition-all duration-200 hover:bg-[#660000] hover:shadow-lg focus-visible:ring-2 focus-visible:ring-[#D4AF37] focus-visible:outline-none active:scale-[0.98] whitespace-nowrap shrink-0 sm:mt-5"
+          className="mt-3 inline-flex min-h-[46px] cursor-pointer items-center justify-center gap-2.5 rounded-full border border-[#D4AF37]/70 bg-[#800000] px-7 py-2.5 text-sm font-medium tracking-[0.14em] uppercase text-[#F5D77F] shadow-md transition-all duration-200 hover:bg-[#660000] hover:shadow-lg focus-visible:ring-2 focus-visible:ring-[#D4AF37] focus-visible:outline-none active:scale-[0.98] whitespace-nowrap shrink-0 sm:mt-4 sm:min-h-[48px] sm:py-3"
         >
           <BookOpen className="h-4 w-4 text-[#D4AF37]" aria-hidden="true" />
           <span>Buka Undangan</span>
