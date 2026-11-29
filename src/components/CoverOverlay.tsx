@@ -44,7 +44,7 @@ function getGuestNameFromUrl(): string {
   // Match against guest list - case-insensitive substring match
   const query = raw.toLowerCase();
   const matched = guestList.find((name) => name.toLowerCase().includes(query));
-  return matched ? `${matched} Dan Keluarga` : 'Tamu Undangan';
+  return matched ? `${matched} Dan Keluarga` : 'Nama tamu tidak di temukan';
 }
 
 export const CoverOverlay: React.FC<CoverOverlayProps> = ({ onOpen }) => {
