@@ -21,7 +21,7 @@ interface TimeLeft {
   seconds: number;
 }
 
-const WEDDING_DATE = new Date('2026-12-20T08:00:00+07:00').getTime();
+const WEDDING_DATE = new Date('2026-12-06T08:00:00+07:00').getTime();
 
 function calculateTimeLeft(): TimeLeft {
   const now = Date.now();
@@ -111,8 +111,8 @@ export const CoverOverlay: React.FC<CoverOverlayProps> = ({ onOpen }) => {
             <div className="relative h-[24vh] max-h-[215px] min-h-[155px] aspect-[3/4] overflow-hidden rounded-t-[150px] rounded-b-lg border-[3px] border-[#D4AF37] bg-[#F5EFE6] shadow-md sm:h-[30vh] sm:max-h-[275px]">
               <HeritageImage
                 src="/images/couple_royal_betawi_1795359203400.jpg"
-                alt="Abang Bagas dan None Larasati dalam busana adat Betawi"
-                fallbackLabel="Abang Bagas & None Larasati"
+                alt="Ahmad Puadi dan Miftakhul Kholifah dalam busana adat Betawi"
+                fallbackLabel="Ahmad Puadi & Miftakhul Kholifah"
                 className="h-full w-full object-cover object-top"
               />
             </div>
@@ -125,11 +125,11 @@ export const CoverOverlay: React.FC<CoverOverlayProps> = ({ onOpen }) => {
 
         {/* Couple Names & Date */}
         <h1 className="font-serif text-2xl font-semibold tracking-wide text-[#2A2A2A] text-balance sm:text-4xl">
-          Abang Bagas <span className="font-cursive font-normal text-[#800000]">&amp;</span> None Larasati
+          Ahmad Puadi <span className="font-cursive font-normal text-[#800000]">&amp;</span> Miftakhul Kholifah
         </h1>
 
         <p className="mt-1 text-xs font-medium tracking-[0.2em] uppercase text-[#5C544B] sm:text-sm">
-          Minggu, 20 Desember 2026 · Batavia, Jakarta
+          Minggu, 06 Desember 2026 · Batavia, Jakarta
         </p>
 
         {/* Pill-Shaped Countdown Timer (Soft Maroon BG + Gold Text) */}

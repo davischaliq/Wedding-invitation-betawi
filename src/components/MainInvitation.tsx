@@ -33,7 +33,6 @@ interface GalleryItem {
   id: string;
   src: string;
   alt: string;
-  caption: string;
 }
 
 interface GuestWish {
@@ -71,26 +70,26 @@ const GALLERY_PHOTOS: GalleryItem[] = [
   {
     id: 'arch',
     src: '/images/gallery_batavia_arch_1795359203839.jpg',
-    alt: 'Abang Bagas dan None Larasati berjalan di bawah lengkungan kayu Kota Tua Batavia',
-    caption: 'Langkah di Kota Tua',
+    alt: 'Ahmad Puadi dan Miftakhul Kholifah berjalan di bawah lengkungan kayu Kota Tua Batavia',
+
   },
   {
     id: 'rings',
     src: '/images/gallery_songket_rings_1795359203127.jpg',
     alt: 'Sepasang cincin emas di atas kain songket merah marun Betawi dan bunga melati',
-    caption: 'Songket & Melati',
+
   },
   {
     id: 'veranda',
     src: '/images/gallery_pendopo_veranda_1795359203214.jpg',
     alt: 'Mempelai duduk berdampingan di beranda kayu jati Betawi bernuansa hangat',
-    caption: 'Beranda Pendopo',
+
   },
   {
     id: 'lantern',
     src: '/images/gallery_lantern_evening_1795359203193.jpg',
     alt: 'Potret malam hari mempelai di antara lentera kaca keemasan',
-    caption: 'Cahaya Senja Batavia',
+
   },
 ];
 
@@ -118,7 +117,7 @@ const INITIAL_WISHES: GuestWish[] = [
     attendance: 'Hadir',
     guests: 2,
     message:
-      'Barakallahu lakuma wa baraka alaikuma. Semoga rumah tangga Abang Bagas dan None Larasati selalu rukun, hangat, dan penuh berkah.',
+      'Barakallahu lakuma wa baraka alaikuma. Semoga rumah tangga Ahmad Puadi dan Miftakhul Kholifah selalu rukun, hangat, dan penuh berkah.',
   },
   {
     id: 'w2',
@@ -334,14 +333,14 @@ export const MainInvitation: React.FC = () => {
                 <div className="h-72 w-56 overflow-hidden rounded-t-full rounded-b-xl border-[3px] border-[#D4AF37] bg-[#F4ECE1] shadow-sm sm:h-80 sm:w-64">
                   <HeritageImage
                     src="/images/abang_groom_portrait_1795359203789.jpg"
-                    alt="Potret Abang Bagas Pratama dalam busana beskap Betawi marun"
-                    fallbackLabel="Abang Bagas Pratama"
+                    alt="Potret Ahmad Puadi dalam busana beskap Betawi marun"
+                    fallbackLabel="Ahmad Puadi"
                     className="h-full w-full object-cover object-top"
                   />
                 </div>
               </div>
               <h3 className="mt-5 font-serif text-2xl font-semibold text-[#2A2A2A]">
-                Bagas Pratama, S.T.
+                Ahmad Puadi, S.T.
               </h3>
               <p className="mt-2 max-w-xs text-sm leading-relaxed text-[#575049]">
                 Putra pertama dari
@@ -359,14 +358,14 @@ export const MainInvitation: React.FC = () => {
                 <div className="h-72 w-56 overflow-hidden rounded-t-full rounded-b-xl border-[3px] border-[#D4AF37] bg-[#F4ECE1] shadow-sm sm:h-80 sm:w-64">
                   <HeritageImage
                     src="/images/none_bride_portrait_1795359202949.jpg"
-                    alt="Potret None Larasati Dewi mengenakan kebaya encim dan kembang goyang Betawi"
-                    fallbackLabel="None Larasati Dewi"
+                    alt="Potret Miftakhul Kholifah mengenakan kebaya encim dan kembang goyang Betawi"
+                    fallbackLabel="Miftakhul Kholifah"
                     className="h-full w-full object-cover object-top"
                   />
                 </div>
               </div>
               <h3 className="mt-5 font-serif text-2xl font-semibold text-[#2A2A2A]">
-                Larasati Dewi, S.Ars.
+                Miftakhul Kholifah, S.Ars.
               </h3>
               <p className="mt-2 max-w-xs text-sm leading-relaxed text-[#575049]">
                 Putri bungsu dari
@@ -467,13 +466,10 @@ export const MainInvitation: React.FC = () => {
                   <HeritageImage
                     src={photo.src}
                     alt={photo.alt}
-                    fallbackLabel={photo.caption}
+                    fallbackLabel={photo.alt}
                     className="h-full w-full object-cover grayscale transition-all duration-500 ease-out group-hover:scale-105 group-hover:grayscale-0 group-focus-visible:grayscale-0"
                   />
                 </div>
-                <span className="px-4 py-3 font-serif text-sm text-[#2A2A2A]">
-                  {photo.caption}
-                </span>
               </button>
             ))}
           </div>
@@ -578,7 +574,7 @@ export const MainInvitation: React.FC = () => {
                   rows={3}
                   value={wishText}
                   onChange={(e) => setWishText(e.target.value)}
-                  placeholder="Tuliskan doa dan pesan hangat untuk Abang Bagas & None Larasati..."
+                  placeholder="Tuliskan doa dan pesan hangat untuk Ahmad Puadi & Miftakhul Kholifah..."
                   className="mt-1.5 w-full resize-none border-b-2 border-[#D4AF37]/45 bg-transparent py-2.5 text-sm text-[#2A2A2A] placeholder:text-[#9A9188] focus:border-[#800000] focus:outline-none transition-colors"
                 />
               </div>
@@ -719,10 +715,10 @@ export const MainInvitation: React.FC = () => {
             Terima Kasih &amp; Hatur Nuhun
           </p>
           <p className="mt-3 font-serif text-lg font-medium tracking-wide text-[#2A2A2A]">
-            Abang Bagas &amp; None Larasati
+            Ahmad Puadi &amp; Miftakhul Kholifah
           </p>
           <p className="mt-1.5 text-xs tracking-[0.2em] uppercase text-[#5C544B]">
-            20 Desember 2026 · Keluarga Besar Betawi
+            06 Desember 2026 · Keluarga Besar Betawi
           </p>
         </footer>
       </div>
@@ -836,7 +832,7 @@ export const MainInvitation: React.FC = () => {
             <motion.div
               role="dialog"
               aria-modal="true"
-              aria-label={selectedPhoto.caption}
+              aria-label={selectedPhoto.alt}
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.95 }}
@@ -856,15 +852,11 @@ export const MainInvitation: React.FC = () => {
                 <HeritageImage
                   src={selectedPhoto.src}
                   alt={selectedPhoto.alt}
-                  fallbackLabel={selectedPhoto.caption}
+                  fallbackLabel={selectedPhoto.alt}
                   className="h-full w-full object-cover"
                 />
               </div>
-              <div className="px-6 py-4 text-center">
-                <p className="font-serif text-lg font-medium text-[#2A2A2A]">
-                  {selectedPhoto.caption}
-                </p>
-              </div>
+
             </motion.div>
           </motion.div>
         )}
