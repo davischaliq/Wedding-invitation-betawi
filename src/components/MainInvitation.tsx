@@ -340,7 +340,7 @@ export const MainInvitation: React.FC = () => {
                 </div>
               </div>
               <h3 className="mt-5 font-serif text-2xl font-semibold text-[#2A2A2A]">
-                Ahmad Puadi, S.T.
+                Ahmad Puadi
               </h3>
               <p className="mt-2 max-w-xs text-sm leading-relaxed text-[#575049]">
                 Putra pertama dari
@@ -365,7 +365,7 @@ export const MainInvitation: React.FC = () => {
                 </div>
               </div>
               <h3 className="mt-5 font-serif text-2xl font-semibold text-[#2A2A2A]">
-                Miftakhul Kholifah, S.Ars.
+                Miftakhul Kholifah
               </h3>
               <p className="mt-2 max-w-xs text-sm leading-relaxed text-[#575049]">
                 Putri bungsu dari
