@@ -192,6 +192,36 @@ export const MainInvitation: React.FC = () => {
     }
   }, [wishes]);
 
+  // Fetch wishes already submitted via Google Sheets (GAS doGet) on mount
+  useEffect(() => {
+    const GAS_ENDPOINT =
+      (import.meta as { env?: Record<string, string> }).env?.VITE_GAS_ENDPOINT || '';
+    if (!GAS_ENDPOINT) return;
+    fetch(GAS_ENDPOINT)
+      .then((r) => r.json())
+      .then((rows) => {
+        if (!Array.isArray(rows) || rows.length === 0) return;
+        setWishes((prev) => {
+          const seen = new Set(prev.map((w) => w.id));
+          const fromServer = rows
+            .filter((r) => r && !seen.has(String(r.id)))
+            .map(
+              (r): GuestWish => ({
+                id: String(r.id),
+                name: String(r.name || 'Tamu'),
+                attendance: String(r.attendance) === 'Berhalangan' ? 'Berhalangan' : 'Hadir',
+                guests: Number(r.guestCount) || 0,
+                message: String(r.message || ''),
+              })
+            );
+          return fromServer.length > 0 ? [...prev, ...fromServer] : prev;
+        });
+      })
+      .catch(() => {
+        // Offline / endpoint down: keep local wishes
+      });
+  }, []);
+
   const handleCopy = async (id: string, value: string) => {
     const ok = await copyTextSafe(value);
     if (ok) {
@@ -343,7 +373,7 @@ export const MainInvitation: React.FC = () => {
                 Ahmad Puadi
               </h3>
               <p className="mt-2 max-w-xs text-sm leading-relaxed text-[#575049]">
-                Putra pertama dari
+                Putra ketiga dari
                 <br />
                 <span className="font-medium text-[#2A2A2A]">
                   Bapak Nurhadi &amp; Ating Suryati
@@ -368,7 +398,7 @@ export const MainInvitation: React.FC = () => {
                 Miftakhul Kholifah
               </h3>
               <p className="mt-2 max-w-xs text-sm leading-relaxed text-[#575049]">
-                Putri bungsu dari
+                Putri pertama dari
                 <br />
                 <span className="font-medium text-[#2A2A2A]">
                   Bapak Kholidi Saputra (Bang Jabing) &amp; Maesaroh
