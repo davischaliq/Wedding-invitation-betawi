@@ -9,6 +9,7 @@ import {
   OndelOndelMale,
 } from './BetawiOrnaments';
 import { HeritageImage } from './HeritageImage';
+import guestList from '../data/guests.json';
 
 interface CoverOverlayProps {
   onOpen: () => void;
@@ -37,8 +38,13 @@ function calculateTimeLeft(): TimeLeft {
 function getGuestNameFromUrl(): string {
   if (typeof window === 'undefined') return 'Tamu Undangan';
   const params = new URLSearchParams(window.location.search);
-  const raw = params.get('to')?.trim();
-  return raw && raw.length > 0 ? raw : 'Tamu Undangan';
+  const raw = params.get('tamu-undangan')?.trim();
+  if (!raw || raw.length <= 0) return 'Tamu Undangan';
+
+  // Match against guest list - case-insensitive substring match
+  const query = raw.toLowerCase();
+  const matched = guestList.find((name) => name.toLowerCase().includes(query));
+  return matched ? `${matched} Dan Keluarga` : 'Tamu Undangan';
 }
 
 export const CoverOverlay: React.FC<CoverOverlayProps> = ({ onOpen }) => {

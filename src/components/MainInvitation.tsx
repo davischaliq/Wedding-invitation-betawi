@@ -346,7 +346,7 @@ export const MainInvitation: React.FC = () => {
                 Putra pertama dari
                 <br />
                 <span className="font-medium text-[#2A2A2A]">
-                  Bapak H. Ahmad Fauzi &amp; Ibu Hj. Siti Aminah
+                  Bapak Nurhadi &amp; Ating Suryati
                 </span>
               </p>
             </article>
@@ -371,7 +371,7 @@ export const MainInvitation: React.FC = () => {
                 Putri bungsu dari
                 <br />
                 <span className="font-medium text-[#2A2A2A]">
-                  Bapak H. Hendra Wijaya &amp; Ibu Hj. Ratna Kusuma
+                  Bapak Kholidi Saputra (Bang Jabing) &amp; Maesaroh
                 </span>
               </p>
             </article>
