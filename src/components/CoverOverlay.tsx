@@ -85,21 +85,21 @@ export const CoverOverlay: React.FC<CoverOverlayProps> = ({ onOpen }) => {
       </div>
 
       {/* Kembang Kelape Corner Accents */}
-      <KembangKelapeCorner position="top-left" className="mt-5" />
-      <KembangKelapeCorner position="top-right" className="mt-5" />
-      <KembangKelapeCorner position="bottom-left" className="mb-5" />
-      <KembangKelapeCorner position="bottom-right" className="mb-5" />
+      <KembangKelapeCorner position="top-left" className="mt-8" />
+      <KembangKelapeCorner position="top-right" className="mt-8" />
+      <KembangKelapeCorner position="bottom-left" className="mb-8" />
+      <KembangKelapeCorner position="bottom-right" className="mb-8" />
 
       {/* Center Editorial Hero Content */}
       <div className="relative z-10 mx-auto flex w-full max-w-2xl flex-1 flex-col items-center justify-center px-5 py-2 text-center">
-        <p className="font-cursive text-3xl leading-tight text-[#800000] sm:text-4xl">
+        <p className="font-cursive text-4xl leading-tight text-[#800000] sm:text-5xl">
           Selamat Datang di Pernikahan
         </p>
 
         {/* Couple Arch Photo Flanked by Ondel-Ondel Line-Art */}
-        <div className="my-2.5 flex items-center justify-center gap-2 sm:my-3.5 sm:gap-6">
+        <div className="my-4 flex items-center justify-center gap-3 sm:my-5 sm:gap-8">
           <div className="flex flex-col items-center opacity-85">
-            <OndelOndelMale className="h-20 w-12 sm:h-28 sm:w-18" />
+            <OndelOndelMale className="h-24 w-14 sm:h-32 sm:w-20" />
           </div>
 
           <div className="relative p-1.5">
@@ -110,7 +110,7 @@ export const CoverOverlay: React.FC<CoverOverlayProps> = ({ onOpen }) => {
             />
             <div className="relative h-[24vh] max-h-[215px] min-h-[155px] aspect-[3/4] overflow-hidden rounded-t-[150px] rounded-b-lg border-[3px] border-[#D4AF37] bg-[#F5EFE6] shadow-md sm:h-[30vh] sm:max-h-[275px]">
               <HeritageImage
-                src="/src/assets/images/couple_royal_betawi_1795359203400.jpg"
+                src="/images/couple_royal_betawi_1795359203400.jpg"
                 alt="Abang Bagas dan None Larasati dalam busana adat Betawi"
                 fallbackLabel="Abang Bagas & None Larasati"
                 className="h-full w-full object-cover object-top"
@@ -119,7 +119,7 @@ export const CoverOverlay: React.FC<CoverOverlayProps> = ({ onOpen }) => {
           </div>
 
           <div className="flex flex-col items-center opacity-85">
-            <OndelOndelFemale className="h-20 w-12 sm:h-28 sm:w-18" />
+            <OndelOndelFemale className="h-24 w-14 sm:h-32 sm:w-20" />
           </div>
         </div>
 

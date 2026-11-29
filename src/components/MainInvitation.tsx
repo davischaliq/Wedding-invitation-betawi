@@ -48,47 +48,47 @@ const EVENTS: EventInfo[] = [
   {
     id: 'akad',
     title: 'Akad Nikah',
-    date: 'Minggu, 20 Desember 2026',
-    time: '08.00 – 10.00 WIB',
-    venue: 'Pendopo Agung Setu Babakan',
-    address: 'Jl. RM Kahfi II No. 42, Srengseng Sawah, Jagakarsa, Jakarta Selatan 12640',
-    landmark: 'Tepat di sisi danau Perkampungan Budaya Betawi, akses gerbang utama timur.',
-    mapsUrl: 'https://maps.google.com/?q=Setu+Babakan+Jakarta+Selatan',
+    date: 'Minggu, 06 Desember 2026',
+    time: '09.00 – Selesai',
+    venue: 'Kediaman Mempelai Wanita',
+    address: 'Jl Raya Cibiuk, Kp Kadugedong, RT 2 RW 1, Desa Banjar, Kecamatan Banjar, Kabupaten Pandeglang',
+    landmark: '',
+    mapsUrl: 'https://maps.app.goo.gl/z7VfRYdDfdaRhjpy6?g_st=ac',
   },
   {
     id: 'resepsi',
     title: 'Resepsi Pernikahan',
-    date: 'Minggu, 20 Desember 2026',
-    time: '11.30 – 15.00 WIB',
-    venue: 'Gedung Arsip Nasional Batavia',
-    address: 'Jl. Gajah Mada No. 111, Krukut, Taman Sari, Jakarta Barat 11140',
-    landmark: 'Tersedia layanan valet di pelataran taman selatan serta area parkir khusus tamu.',
-    mapsUrl: 'https://maps.google.com/?q=Gedung+Arsip+Nasional+Jakarta',
+    date: 'Minggu, 06 Desember 2026',
+    time: '09.00 – Selesai',
+    venue: 'Kediaman Mempelai Wanita',
+    address: 'Jl Raya Cibiuk, Kp Kadugedong, RT 2 RW 1, Desa Banjar, Kecamatan Banjar, Kabupaten Pandeglang',
+    landmark: '',
+    mapsUrl: 'https://maps.app.goo.gl/z7VfRYdDfdaRhjpy6?g_st=ac',
   },
 ];
 
 const GALLERY_PHOTOS: GalleryItem[] = [
   {
     id: 'arch',
-    src: '/src/assets/images/gallery_batavia_arch_1795359203839.jpg',
+    src: '/images/gallery_batavia_arch_1795359203839.jpg',
     alt: 'Abang Bagas dan None Larasati berjalan di bawah lengkungan kayu Kota Tua Batavia',
     caption: 'Langkah di Kota Tua',
   },
   {
     id: 'rings',
-    src: '/src/assets/images/gallery_songket_rings_1795359203127.jpg',
+    src: '/images/gallery_songket_rings_1795359203127.jpg',
     alt: 'Sepasang cincin emas di atas kain songket merah marun Betawi dan bunga melati',
     caption: 'Songket & Melati',
   },
   {
     id: 'veranda',
-    src: '/src/assets/images/gallery_pendopo_veranda_1795359203214.jpg',
+    src: '/images/gallery_pendopo_veranda_1795359203214.jpg',
     alt: 'Mempelai duduk berdampingan di beranda kayu jati Betawi bernuansa hangat',
     caption: 'Beranda Pendopo',
   },
   {
     id: 'lantern',
-    src: '/src/assets/images/gallery_lantern_evening_1795359203193.jpg',
+    src: '/images/gallery_lantern_evening_1795359203193.jpg',
     alt: 'Potret malam hari mempelai di antara lentera kaca keemasan',
     caption: 'Cahaya Senja Batavia',
   },
@@ -98,16 +98,16 @@ const BANK_ACCOUNTS = [
   {
     id: 'bca',
     bank: 'Bank Central Asia (BCA)',
-    number: '5280 4192 88',
-    rawNumber: '5280419288',
-    holder: 'Bagas Pratama',
+    number: '8881635135',
+    rawNumber: '8881635135',
+    holder: 'Ahmad Puadi',
   },
   {
-    id: 'mandiri',
-    bank: 'Bank Mandiri',
-    number: '1240 0098 7123 4',
-    rawNumber: '1240009871234',
-    holder: 'Larasati Dewi',
+    id: 'bri',
+    bank: 'Bank Rakyat Indonesia (BRI)',
+    number: '033701113424506',
+    rawNumber: '033701113424506',
+    holder: 'Miftakhul Kholifah',
   },
 ];
 
@@ -169,6 +169,7 @@ export const MainInvitation: React.FC = () => {
   const [wishText, setWishText] = useState('');
   const [rsvpSubmitted, setRsvpSubmitted] = useState(false);
   const [formError, setFormError] = useState('');
+  const [rsvpSubmitting, setRsvpSubmitting] = useState(false);
   const [wishes, setWishes] = useState<GuestWish[]>(() => {
     try {
       const saved = localStorage.getItem(STORAGE_KEY);
@@ -202,7 +203,7 @@ export const MainInvitation: React.FC = () => {
     }
   };
 
-  const handleRsvpSubmit = (e: React.FormEvent) => {
+  const handleRsvpSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     const trimmedName = guestName.trim();
     const trimmedWish = wishText.trim();
@@ -213,6 +214,7 @@ export const MainInvitation: React.FC = () => {
     }
 
     setFormError('');
+    setRsvpSubmitting(true);
     const newWish: GuestWish = {
       id: `wish-${Date.now()}`,
       name: trimmedName,
@@ -229,6 +231,34 @@ export const MainInvitation: React.FC = () => {
     setGuestName('');
     setWishText('');
     setRsvpSubmitted(true);
+
+    // Send to Google Sheets via Apps Script
+    const GAS_ENDPOINT =
+      (import.meta as { env?: Record<string, string> }).env?.VITE_GAS_ENDPOINT || '';
+    if (GAS_ENDPOINT) {
+      try {
+        await fetch(GAS_ENDPOINT, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            action: 'save',
+            wish: {
+              id: newWish.id,
+              name: newWish.name,
+              attendance: newWish.attendance,
+              guestCount: newWish.guests,
+              message: newWish.message,
+              date: new Date().toISOString(),
+            },
+          }),
+        });
+      } catch {
+        // no-cors: opaque response, data still writes server-side
+      }
+    }
+
+    setRsvpSubmitting(false);
     window.setTimeout(() => setRsvpSubmitted(false), 4500);
   };
 
@@ -303,7 +333,7 @@ export const MainInvitation: React.FC = () => {
               <div className="mt-3 p-1.5">
                 <div className="h-72 w-56 overflow-hidden rounded-t-full rounded-b-xl border-[3px] border-[#D4AF37] bg-[#F4ECE1] shadow-sm sm:h-80 sm:w-64">
                   <HeritageImage
-                    src="/src/assets/images/abang_groom_portrait_1795359203789.jpg"
+                    src="/images/abang_groom_portrait_1795359203789.jpg"
                     alt="Potret Abang Bagas Pratama dalam busana beskap Betawi marun"
                     fallbackLabel="Abang Bagas Pratama"
                     className="h-full w-full object-cover object-top"
@@ -328,7 +358,7 @@ export const MainInvitation: React.FC = () => {
               <div className="mt-3 p-1.5">
                 <div className="h-72 w-56 overflow-hidden rounded-t-full rounded-b-xl border-[3px] border-[#D4AF37] bg-[#F4ECE1] shadow-sm sm:h-80 sm:w-64">
                   <HeritageImage
-                    src="/src/assets/images/none_bride_portrait_1795359202949.jpg"
+                    src="/images/none_bride_portrait_1795359202949.jpg"
                     alt="Potret None Larasati Dewi mengenakan kebaya encim dan kembang goyang Betawi"
                     fallbackLabel="None Larasati Dewi"
                     className="h-full w-full object-cover object-top"
@@ -571,10 +601,22 @@ export const MainInvitation: React.FC = () => {
 
               <button
                 type="submit"
-                className="inline-flex min-h-[48px] w-full cursor-pointer items-center justify-center gap-2.5 rounded-full bg-[#800000] px-7 py-3 text-xs font-medium tracking-[0.16em] uppercase text-[#F5D77F] shadow-sm transition-all duration-200 hover:bg-[#660000] focus-visible:ring-2 focus-visible:ring-[#D4AF37] focus-visible:outline-none active:scale-[0.98] sm:w-auto whitespace-nowrap shrink-0"
+                disabled={rsvpSubmitting}
+                className={`inline-flex min-h-[48px] w-full cursor-pointer items-center justify-center gap-2.5 rounded-full bg-[#800000] px-7 py-3 text-xs font-medium tracking-[0.16em] uppercase text-[#F5D77F] shadow-sm transition-all duration-200 hover:bg-[#660000] focus-visible:ring-2 focus-visible:ring-[#D4AF37] focus-visible:outline-none active:scale-[0.98] sm:w-auto whitespace-nowrap shrink-0 ${
+                  rsvpSubmitting ? 'opacity-60 cursor-not-allowed' : ''
+                }`}
               >
-                <Send className="h-4 w-4 text-[#D4AF37]" aria-hidden="true" />
-                <span>Kirim Konfirmasi</span>
+                {rsvpSubmitting ? (
+                  <svg
+                    className="h-4 w-4 animate-spin" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                  >
+                    <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
+                    <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                  </svg>
+                ) : (
+                  <Send className="h-4 w-4 text-[#D4AF37]" aria-hidden="true" />
+                )}
+                <span>{rsvpSubmitting ? 'Mengirim...' : 'Kirim Konfirmasi'}</span>
               </button>
             </form>
 

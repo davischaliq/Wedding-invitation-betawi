@@ -312,14 +312,14 @@ export const OndelOndelFemale: React.FC<OrnamentProps> = ({ className = '' }) =>
 export const OndelOndelDivider: React.FC<OrnamentProps> = ({ className = '' }) => (
   <div
     aria-hidden="true"
-    className={`my-12 flex items-center justify-center gap-4 sm:my-16 sm:gap-6 ${className}`}
+    className={`my-9 flex items-center justify-center gap-3 sm:my-14 sm:gap-6 ${className}`}
   >
-    <span className="h-px flex-1 max-w-[120px] bg-gradient-to-r from-transparent to-[#D4AF37]/60" />
+    <span className="h-px flex-1 max-w-[90px] bg-gradient-to-r from-transparent to-[#D4AF37]/60" />
     <div className="flex items-end gap-2">
-      <OndelOndelMale className="h-16 w-10 sm:h-20 sm:w-12" />
-      <span className="mb-5 h-1.5 w-1.5 rotate-45 bg-[#800000]" />
-      <OndelOndelFemale className="h-16 w-10 sm:h-20 sm:w-12" />
+      <OndelOndelMale className="h-[88px] w-[55px] sm:h-20 sm:w-12" />
+      <span className="mb-6 h-1.5 w-1.5 rotate-45 bg-[#800000]" />
+      <OndelOndelFemale className="h-[88px] w-[55px] sm:h-20 sm:w-12" />
     </div>
-    <span className="h-px flex-1 max-w-[120px] bg-gradient-to-l from-transparent to-[#D4AF37]/60" />
+    <span className="h-px flex-1 max-w-[90px] bg-gradient-to-l from-transparent to-[#D4AF37]/60" />
   </div>
 );
