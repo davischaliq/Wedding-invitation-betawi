@@ -368,7 +368,7 @@ export const MainInvitation: React.FC = () => {
               <div className="mt-3 p-1.5">
                 <div className="h-72 w-56 overflow-hidden rounded-t-full rounded-b-xl border-[3px] border-[#D4AF37] bg-[#F4ECE1] shadow-sm sm:h-80 sm:w-64">
                   <HeritageImage
-                    src="/images/abang_groom_portrait_1795359203789.jpg"
+                    src="https://api.aksirasa.id/public/img/119868.jpg"
                     alt="Potret Ahmad Puadi dalam busana beskap Betawi marun"
                     fallbackLabel="Ahmad Puadi"
                     className="h-full w-full object-cover object-top"
@@ -393,7 +393,7 @@ export const MainInvitation: React.FC = () => {
               <div className="mt-3 p-1.5">
                 <div className="h-72 w-56 overflow-hidden rounded-t-full rounded-b-xl border-[3px] border-[#D4AF37] bg-[#F4ECE1] shadow-sm sm:h-80 sm:w-64">
                   <HeritageImage
-                    src="/images/none_bride_portrait_1795359202949.jpg"
+                    src="https://api.aksirasa.id/public/img/120974.jpg"
                     alt="Potret Miftakhul Kholifah mengenakan kebaya encim dan kembang goyang Betawi"
                     fallbackLabel="Miftakhul Kholifah"
                     className="h-full w-full object-cover object-top"
