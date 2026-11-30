@@ -503,7 +503,7 @@ export const MainInvitation: React.FC = () => {
                     src={photo.src}
                     alt={photo.alt}
                     fallbackLabel={photo.alt}
-                    className="h-full w-full object-cover grayscale transition-all duration-500 ease-out group-hover:scale-105 group-hover:grayscale-0 group-focus-visible:grayscale-0"
+                    className="h-full w-full object-contain grayscale transition-all duration-500 ease-out group-hover:grayscale-0 group-focus-visible:grayscale-0"
                   />
                 </div>
               </button>
@@ -884,12 +884,12 @@ export const MainInvitation: React.FC = () => {
               >
                 <X className="h-5 w-5" />
               </button>
-              <div className="aspect-[4/3] w-full bg-[#EFE8DC]">
+              <div className="w-full bg-[#EFE8DC]">
                 <HeritageImage
                   src={selectedPhoto.src}
                   alt={selectedPhoto.alt}
                   fallbackLabel={selectedPhoto.alt}
-                  className="h-full w-full object-cover"
+                  className="mx-auto max-h-[70vh] w-full object-contain"
                 />
               </div>
 
