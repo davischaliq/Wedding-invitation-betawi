@@ -498,12 +498,12 @@ export const MainInvitation: React.FC = () => {
                 onClick={() => setSelectedPhoto(photo)}
                 className="group relative flex flex-col overflow-hidden rounded-2xl border border-[#D4AF37]/30 bg-white/60 text-left shadow-sm transition-transform duration-200 hover:-translate-y-0.5 focus-visible:ring-2 focus-visible:ring-[#800000] focus-visible:outline-none cursor-pointer"
               >
-                <div className="aspect-[4/3] w-full overflow-hidden bg-[#EFE8DC]">
+                <div className="aspect-[3/4] w-full overflow-hidden bg-[#EFE8DC]">
                   <HeritageImage
                     src={photo.src}
                     alt={photo.alt}
                     fallbackLabel={photo.alt}
-                    className="h-full w-full object-contain grayscale transition-all duration-500 ease-out group-hover:grayscale-0 group-focus-visible:grayscale-0"
+                    className="h-full w-full object-cover object-top grayscale transition-all duration-500 ease-out group-hover:grayscale-0 group-focus-visible:grayscale-0"
                   />
                 </div>
               </button>
@@ -889,7 +889,7 @@ export const MainInvitation: React.FC = () => {
                   src={selectedPhoto.src}
                   alt={selectedPhoto.alt}
                   fallbackLabel={selectedPhoto.alt}
-                  className="mx-auto max-h-[70vh] w-full object-contain"
+                  className="mx-auto max-h-[80vh] w-auto max-w-full object-contain"
                 />
               </div>
 
