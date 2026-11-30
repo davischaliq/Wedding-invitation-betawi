@@ -35,16 +35,25 @@ function calculateTimeLeft(): TimeLeft {
   };
 }
 
+function toSentenceCase(input: string): string {
+  return input
+    .toLowerCase()
+    .split(/\s+/)
+    .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+    .join(' ');
+}
+
 function getGuestNameFromUrl(): string {
   if (typeof window === 'undefined') return 'Tamu Undangan';
   const params = new URLSearchParams(window.location.search);
   const raw = params.get('tamu-undangan')?.trim();
   if (!raw || raw.length <= 0) return 'Tamu Undangan';
 
-  // Match against guest list - case-insensitive substring match
-  const query = raw.toLowerCase();
-  const matched = guestList.find((name) => name.toLowerCase().includes(query));
-  return matched ? `${matched} Dan Keluarga` : 'Nama tamu tidak di temukan';
+  // ponytail: old guest-list substring match below, remove guests.json import when fully obsolete
+  // const query = raw.toLowerCase();
+  // const matched = guestList.find((name) => name.toLowerCase().includes(query));
+  // return matched ? `${matched} Dan Keluarga` : 'Nama tamu tidak di ditemukan';
+  return toSentenceCase(raw);
 }
 
 export const CoverOverlay: React.FC<CoverOverlayProps> = ({ onOpen }) => {
@@ -135,7 +144,7 @@ export const CoverOverlay: React.FC<CoverOverlayProps> = ({ onOpen }) => {
         </h1>
 
         <p className="mt-1 text-xs font-medium tracking-[0.2em] uppercase text-[#5C544B] sm:text-sm">
-          Minggu, 06 Desember 2026 · Batavia, Jakarta
+          Minggu, 06 Desember 2026 · Pandeglang, Banten
         </p>
 
         {/* Pill-Shaped Countdown Timer (Soft Maroon BG + Gold Text) */}
