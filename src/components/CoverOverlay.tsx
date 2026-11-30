@@ -131,7 +131,7 @@ export const CoverOverlay: React.FC<CoverOverlayProps> = ({ onOpen }) => {
 
         {/* Couple Names & Date */}
         <h1 className="font-serif text-2xl font-semibold tracking-wide text-[#2A2A2A] text-balance sm:text-4xl">
-          Ahmad Puadi <span className="font-cursive font-normal text-[#800000]">&amp;</span> Miftakhul Kholifah
+          Puad <span className="font-cursive font-normal text-[#800000]">&amp;</span> Mitha
         </h1>
 
         <p className="mt-1 text-xs font-medium tracking-[0.2em] uppercase text-[#5C544B] sm:text-sm">
