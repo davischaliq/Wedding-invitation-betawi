@@ -116,7 +116,7 @@ export const CoverOverlay: React.FC<CoverOverlayProps> = ({ onOpen }) => {
             />
             <div className="relative h-[24vh] max-h-[215px] min-h-[155px] aspect-[3/4] overflow-hidden rounded-t-[150px] rounded-b-lg border-[3px] border-[#D4AF37] bg-[#F5EFE6] shadow-md sm:h-[30vh] sm:max-h-[275px]">
               <HeritageImage
-                src="/images/couple_royal_betawi_1795359203400.jpg"
+                src="https://api.aksirasa.id/public/img/2.jpeg"
                 alt="Ahmad Puadi dan Miftakhul Kholifah dalam busana adat Betawi"
                 fallbackLabel="Ahmad Puadi & Miftakhul Kholifah"
                 className="h-full w-full object-cover object-top"
