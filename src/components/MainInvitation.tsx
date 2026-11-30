@@ -68,28 +68,34 @@ const EVENTS: EventInfo[] = [
 
 const GALLERY_PHOTOS: GalleryItem[] = [
   {
-    id: 'arch',
-    src: '/images/gallery_batavia_arch_1795359203839.jpg',
-    alt: 'Ahmad Puadi dan Miftakhul Kholifah berjalan di bawah lengkungan kayu Kota Tua Batavia',
-
+    id: '1',
+    src: 'https://api.aksirasa.id/public/img/1.jpeg',
+    alt: 'Gallery 1',
   },
   {
-    id: 'rings',
-    src: '/images/gallery_songket_rings_1795359203127.jpg',
-    alt: 'Sepasang cincin emas di atas kain songket merah marun Betawi dan bunga melati',
-
+    id: '2',
+    src: 'https://api.aksirasa.id/public/img/2.jpeg',
+    alt: 'Gallery 2',
   },
   {
-    id: 'veranda',
-    src: '/images/gallery_pendopo_veranda_1795359203214.jpg',
-    alt: 'Mempelai duduk berdampingan di beranda kayu jati Betawi bernuansa hangat',
-
+    id: '3',
+    src: 'https://api.aksirasa.id/public/img/3.jpeg',
+    alt: 'Gallery 3',
   },
   {
-    id: 'lantern',
-    src: '/images/gallery_lantern_evening_1795359203193.jpg',
-    alt: 'Potret malam hari mempelai di antara lentera kaca keemasan',
-
+    id: '4',
+    src: 'https://api.aksirasa.id/public/img/4.jpeg',
+    alt: 'Gallery 4',
+  },
+  {
+    id: '5',
+    src: 'https://api.aksirasa.id/public/img/5.jpeg',
+    alt: 'Gallery 5',
+  },
+  {
+    id: '6',
+    src: 'https://api.aksirasa.id/public/img/6.jpeg',
+    alt: 'Gallery 6',
   },
 ];
 
